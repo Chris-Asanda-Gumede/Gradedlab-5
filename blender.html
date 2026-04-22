@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Surname Blender</title>
+    <script type="text/javascript" src="blender.js"></script>
+    <link href="blender.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <div class="container">
+        <h1> Surname Blender</h1>
+        
+        <div class="control-section">
+            <div class="control-group">
+                <label for="surname">Surname:</label>
+                <input id="surname" type="text" size="20" placeholder="Enter surname" />
+            </div>
+            
+            <div class="control-group">
+                <label for="font">Font:</label>
+                <select id="font">
+                    <option>Arial</option>
+                    <option>Verdana</option>
+                    <option>Comic Sans MS</option>
+                    <option>Times New Roman</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label>Position:</label>
+                <div class="radio-group">
+                    <label>
+                        <input id="sequential" name="pos" type="radio" value="seq" checked="checked" />
+                        Sequential
+                    </label>
+                    <label>
+                        <input id="random" name="pos" type="radio" value="rand" />
+                        Random
+                    </label>
+                    <label>
+                        <input id="reverse" name="pos" type="radio" value="rev" />
+                        Reverse
+                    </label>
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <button id="blend-btn" class="blend-btn">Blend Now</button>
+            </div>
+        </div>
+        
+        <div class="customization-section">
+            <h2>Customization Options</h2>
+            
+            <div class="custom-control-group">
+                <label for="color-select">Text Color:</label>
+                <select id="color-select">
+                    <option value="">-- Select Color --</option>
+                    <option value="#000000">Black</option>
+                    <option value="#FF0000">Red</option>
+                    <option value="#0000FF">Blue</option>
+                    <option value="#00AA00">Green</option>
+                </select>
+            </div>
+            
+            <div class="custom-control-group">
+                <label for="text-color-picker">Color Picker:</label>
+                <input id="text-color-picker" type="color" value="#000000" />
+            </div>
+            
+            <div class="custom-control-group">
+                <label for="font-size">Font Size:</label>
+                <input id="font-size" type="number" placeholder="font size" value="16" min="8" max="72" />
+                <span>px</span>
+            </div>
+            
+            <div class="custom-control-group">
+                <label for="font-size-slider">Font Size Slider:</label>
+                <input id="font-size-slider" type="range" min="8" max="72" value="16" />
+                <span id="font-size-value">16px</span>
+            </div>
+            
+            <div class="custom-control-group">
+                <label for="letter-spacing-slider">Letter Spacing:</label>
+                <input id="letter-spacing-slider" type="range" min="0" max="50" value="5" />
+                <span id="letter-spacing-value">5px</span>
+            </div>
+            
+            <div class="custom-control-group">
+                <label for="display-size-slider">Display Box Size:</label>
+                <input id="display-size-slider" type="range" min="200" max="600" value="400" />
+                <span id="display-size-value">400px</span>
+            </div>
+            
+            <div class="custom-control-group">
+                <button id="color-btn" class="apply-btn">Apply Customization</button>
+            </div>
+        </div>
+        
+        <div id="output" class="output-box"></div>
+    </div>
+    
+    <script>
+        // Update slider value displays
+        document.getElementById('font-size-slider').addEventListener('input', function() {
+            document.getElementById('font-size-value').textContent = this.value + 'px';
+        });
+        
+        document.getElementById('letter-spacing-slider').addEventListener('input', function() {
+            document.getElementById('letter-spacing-value').textContent = this.value + 'px';
+        });
+        
+        document.getElementById('display-size-slider').addEventListener('input', function() {
+            document.getElementById('display-size-value').textContent = this.value + 'px';
+        });
+    </script>
+</body>
+</html>
